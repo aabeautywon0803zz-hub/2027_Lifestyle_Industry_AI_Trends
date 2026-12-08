@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年生活產業商業 AI 應用的十大趨勢深度研究報告 | Vibe Coding 商業 AI 應用實戰</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            lativ: {
+              bg: '#FFFFFF',
+              subtle: '#F7F6F4',
+              card: '#FAF9F7',
+              border: '#E5E2DC',
+              text: '#222222',
+              muted: '#666666',
+              light: '#999999',
+              accent: '#7D6B5D',     /* 暖大地棕 */
+              accentDark: '#5C4D42',
+              navy: '#1E3552',       /* 報告深海藍 */
+              teal: '#3B7A8C',       /* 報告青藍 */
+              coral: '#C2634B'       /* 報告警示陶紅 */
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #222222;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Lativ 簡約細線與微動效 */
+    .lativ-card {
+      border: 1px solid #EAE7E1;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      background: #FFFFFF;
+    }
+    .lativ-card:hover {
+      border-color: #7D6B5D;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(125, 107, 93, 0.08);
+    }
+    .nav-tab {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-tab.active {
+      color: #222222;
+      font-weight: 700;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #7D6B5D;
+    }
+    /* Mermaid 縮放容器 */
+    .mermaid-viewport {
+      overflow: hidden;
+      position: relative;
+      background-color: #FAF9F7;
+      border: 1px solid #E5E2DC;
+      cursor: grab;
+      user-select: none;
+    }
+    .mermaid-viewport:active {
+      cursor: grabbing;
+    }
+    .mermaid-canvas {
+      transform-origin: center center;
+      transition: transform 0.15s ease-out;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 440px;
+      padding: 2rem;
+    }
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F6F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8C2B8;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7D6B5D;
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-lativ-text">
+
+  <!-- 頂部極簡導覽列 (Lativ Outfit 風格) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-lativ-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <span class="text-xs tracking-[0.2em] uppercase px-2.5 py-1 bg-lativ-subtle text-lativ-accent font-semibold border border-lativ-border">2027 INSIGHT</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-lativ-text">生活產業商業 AI 十大趨勢</h1>
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm text-lativ-muted">
+          <a href="#macro" class="hover:text-lativ-text transition">宏觀數據與落差</a>
+          <a href="#charts" class="hover:text-lativ-text transition">量化評估圖表</a>
+          <a href="#trends" class="hover:text-lativ-text transition">十大趨勢圖鑑</a>
+          <a href="#architecture" class="hover:text-lativ-text transition">轉型架構與流程</a>
+          <a href="#checklist" class="hover:text-lativ-text transition">MVP 自評清單</a>
+        </nav>
+        <div class="flex items-center space-x-2 no-print">
+          <button onclick="downloadStandaloneHTML()" class="text-xs px-3 py-1.5 bg-lativ-accent text-white hover:bg-lativ-accentDark transition tracking-wider font-medium">
+            下載網頁檔
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner (極簡純白與暖灰版面) -->
+  <section class="border-b border-lativ-border bg-lativ-subtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <p class="text-xs tracking-[0.25em] text-lativ-accent font-medium mb-3">深度產業策略研究報告  |  VIBE CODING 商業 AI 應用實戰</p>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-lativ-text leading-snug mb-4">
+          2027 年生活產業商業 AI 應用的十大趨勢深度分析
+        </h2>
+        <p class="text-sm sm:text-base text-lativ-muted leading-relaxed mb-8">
+          從對話協作到代理執行：數據洞察、營運轉型框架與 MVP 落地指南。涵蓋餐飲、零售、旅宿、健康美容、居家生活與個人化服務，跨入商業價值與 ROI 驗收期。
+        </p>
+        <!-- 四大核心關鍵指標 (KPI Strip) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white p-4 border border-lativ-border">
+            <div class="text-xs text-lativ-muted mb-1">2027 台灣 GDP 成長預測</div>
+            <div class="text-xl sm:text-2xl font-bold text-lativ-navy">6.45% ~ 6.51%</div>
+            <div class="text-[11px] text-lativ-accent mt-1.5">內需呈 K 型分化，精準營運成關鍵</div>
+          </div>
+          <div class="bg-white p-4 border border-lativ-border">
+            <div class="text-xs text-lativ-muted mb-1">基本工資月薪 / 時薪基準</div>
+            <div class="text-xl sm:text-2xl font-bold text-lativ-text">30,900 / 205 <span class="text-xs font-normal">元</span></div>
+            <div class="text-[11px] text-lativ-accent mt-1.5">住宿餐飲職缺率 4.2%，人效成必修課</div>
+          </div>
+          <div class="bg-white p-4 border border-lativ-border">
+            <div class="text-xs text-lativ-muted mb-1">加碼意願 vs. 營運就緒度</div>
+            <div class="text-xl sm:text-2xl font-bold text-lativ-teal">82% <span class="text-sm font-normal text-lativ-muted">vs.</span> 34%</div>
+            <div class="text-[11px] text-lativ-accent mt-1.5">資料分散與 SOP 缺乏導致落差大</div>
+          </div>
+          <div class="bg-white p-4 border border-lativ-border">
+            <div class="text-xs text-lativ-muted mb-1">恐遭取消的代理專案預估</div>
+            <div class="text-xl sm:text-2xl font-bold text-lativ-coral">&gt; 40%</div>
+            <div class="text-[11px] text-lativ-accent mt-1.5">缺乏明確 ROI 與治理者最易踩雷</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一、宏觀環境與就緒度落差分析 -->
+  <section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-lativ-border">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+      <div>
+        <span class="text-xs tracking-[0.2em] text-lativ-accent uppercase block mb-1">PART 01 / MACRO CONTEXT</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-lativ-text">2027 宏觀環境與產業轉型背景（為什麼 2027 是分水嶺？）</h3>
+      </div>
+      <p class="text-xs text-lativ-muted mt-2 md:mt-0">點擊圖表長條可檢視對應結構洞察</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- 左側互動長條圖 -->
+      <div class="lg:col-span-7 bg-lativ-card border border-lativ-border p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="text-sm font-bold text-lativ-text">2027 生活產業 AI 導入意願與就緒度落差分析</h4>
+            <span class="text-xs text-lativ-muted">單位：百分比 (%)</span>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="readinessChart"></canvas>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-lativ-border flex flex-wrap gap-4 text-xs text-lativ-muted">
+          <span class="flex items-center"><span class="w-2.5 h-2.5 bg-lativ-navy inline-block mr-1.5"></span>投資意願 (82%)</span>
+          <span class="flex items-center"><span class="w-2.5 h-2.5 bg-lativ-teal inline-block mr-1.5"></span>營運流程就緒 (34%)</span>
+          <span class="flex items-center"><span class="w-2.5 h-2.5 bg-[#5F95A6] inline-block mr-1.5"></span>風險治理就緒 (28%)</span>
+          <span class="flex items-center"><span class="w-2.5 h-2.5 bg-lativ-coral inline-block mr-1.5"></span>專案取消預警 (&gt;40%)</span>
+        </div>
+      </div>
+
+      <!-- 右側深度解讀與動態卡片 -->
+      <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+        <div id="macroInsightBox" class="bg-white border border-lativ-accent/50 p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="inline-block text-[11px] tracking-widest uppercase px-2 py-0.5 bg-lativ-subtle text-lativ-accent mb-3" id="macroTag">結構性落差總覽</div>
+            <h4 class="text-lg font-bold text-lativ-text mb-3" id="macroTitle">高達 48% 的「投資意願 vs. 流程就緒」斷層</h4>
+            <p class="text-sm text-lativ-muted leading-relaxed mb-4" id="macroDesc">
+              雖然高達 82% 的生活與餐飲業管理者計畫加碼投資 AI，但認為自身「營運流程已就緒」的比例僅 34%，「風險與資安治理已就緒」更只有 28%。Gartner 亦預警，2027 年底前超過 40% 的代理式 AI（Agentic AI）專案可能因缺乏明確商業價值或治理不足而被取消。
+            </p>
+          </div>
+          <div class="bg-lativ-subtle p-4 border-l-2 border-lativ-accent">
+            <div class="text-xs font-bold text-lativ-text mb-1">破局關鍵策略：</div>
+            <p class="text-xs text-lativ-muted leading-relaxed" id="macroAction">
+              唯有先釐清商業問題、建立結構化資料（SSOT）並落實人機分工與權限控管，才能跨過 40% 失敗門檻，真正兌現 AI 紅利。
+            </p>
+          </div>
+        </div>
+
+        <!-- 快捷切換按鈕 -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="selectMacroInsight(0)" class="macro-btn text-left p-3 border border-lativ-border hover:border-lativ-accent bg-white text-xs transition active-macro">
+            <span class="font-bold text-lativ-navy block">82% 加碼意願</span>
+            <span class="text-lativ-muted">成本與缺工倒逼轉型</span>
+          </button>
+          <button onclick="selectMacroInsight(1)" class="macro-btn text-left p-3 border border-lativ-border hover:border-lativ-accent bg-white text-xs transition">
+            <span class="font-bold text-lativ-teal block">34% 流程就緒</span>
+            <span class="text-lativ-muted">資料孤島與 SOP 缺口</span>
+          </button>
+          <button onclick="selectMacroInsight(2)" class="macro-btn text-left p-3 border border-lativ-border hover:border-lativ-accent bg-white text-xs transition">
+            <span class="font-bold text-[#5F95A6] block">28% 治理就緒</span>
+            <span class="text-lativ-muted">資安權限與預算風險</span>
+          </button>
+          <button onclick="selectMacroInsight(3)" class="macro-btn text-left p-3 border border-lativ-border hover:border-lativ-accent bg-white text-xs transition">
+            <span class="font-bold text-lativ-coral block">&gt;40% 專案取消率</span>
+            <span class="text-lativ-muted">Gartner 2027 預警</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、十大趨勢量化評估圖表 (支援長條圖與四象限散佈圖切換) -->
+  <section id="charts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-lativ-border">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
+      <div>
+        <span class="text-xs tracking-[0.2em] text-lativ-accent uppercase block mb-1">PART 02 / QUANTITATIVE MATRIX</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-lativ-text">2027 生活產業商業 AI 十大趨勢：商業影響力 vs. 落地成熟度</h3>
+      </div>
+      <!-- 圖表視圖切換 (Lativ 極簡分頁按鈕) -->
+      <div class="flex border border-lativ-border mt-4 md:mt-0 bg-lativ-subtle p-1">
+        <button id="btnBarChart" onclick="switchTrendChart('bar')" class="px-4 py-1.5 text-xs font-medium bg-white text-lativ-text shadow-sm transition">
+          雙指標對比長條圖
+        </button>
+        <button id="btnScatterChart" onclick="switchTrendChart('scatter')" class="px-4 py-1.5 text-xs font-medium text-lativ-muted hover:text-lativ-text transition">
+          四象限落點矩陣圖
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-lativ-card border border-lativ-border p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <p class="text-xs text-lativ-muted" id="chartHelperText">
+          評估分數滿分 10 分。懸停或點擊任一趨勢項目，可查看詳細評分與策略定位。
+        </p>
+        <div class="flex items-center space-x-4 text-xs">
+          <span class="flex items-center"><span class="w-3 h-3 bg-lativ-navy inline-block mr-1.5"></span>商業影響力 (1-10)</span>
+          <span class="flex items-center"><span class="w-3 h-3 bg-lativ-teal inline-block mr-1.5"></span>落地成熟度 (1-10)</span>
+        </div>
+      </div>
+      <div class="relative h-[430px] sm:h-[460px] w-full">
+        <canvas id="trendsMainChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、十大趨勢深度拆解：Lativ 風格圖鑑網格 & 完整比較總表 -->
+  <section id="trends" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-lativ-border">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
+      <div>
+        <span class="text-xs tracking-[0.2em] text-lativ-accent uppercase block mb-1">PART 03 / TOP 10 TRENDS CATALOG</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-lativ-text">十大趨勢深度策略拆解與企業落地建議</h3>
+      </div>
+      <!-- 檢視模式切換：卡片圖鑑 vs 完整總表 -->
+      <div class="flex items-center space-x-2 mt-4 md:mt-0">
+        <button id="viewGridBtn" onclick="switchCatalogView('grid')" class="px-3.5 py-1.5 text-xs border border-lativ-text bg-lativ-text text-white transition">
+          卡片圖鑑檢視
+        </button>
+        <button id="viewTableBtn" onclick="switchCatalogView('table')" class="px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:text-lativ-text transition">
+          完整總表檢視
+        </button>
+      </div>
+    </div>
+
+    <!-- Lativ 風格分類篩選列 -->
+    <div class="flex flex-wrap items-center gap-2 pb-6 mb-8 border-b border-lativ-border">
+      <span class="text-xs text-lativ-muted mr-2">場景篩選：</span>
+      <button onclick="filterTrends('all')" class="filter-pill px-3.5 py-1.5 text-xs border border-lativ-accent bg-lativ-accent text-white transition" data-filter="all">全部趨勢 (10)</button>
+      <button onclick="filterTrends('ops')" class="filter-pill px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:border-lativ-accent transition" data-filter="ops">營運與人效 (T1, T3, T7)</button>
+      <button onclick="filterTrends('growth')" class="filter-pill px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:border-lativ-accent transition" data-filter="growth">行銷與前台體驗 (T2, T6, T8)</button>
+      <button onclick="filterTrends('tech')" class="filter-pill px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:border-lativ-accent transition" data-filter="tech">實體場域與介面 (T4, T5, T9)</button>
+      <button onclick="filterTrends('gov')" class="filter-pill px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:border-lativ-accent transition" data-filter="gov">治理與主導權 (T10)</button>
+    </div>
+
+    <!-- 視圖 A：Lativ 穿搭圖鑑風格網格卡片 -->
+    <div id="trendsGridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 由 JS 動態渲染完整 10 張卡片 -->
+    </div>
+
+    <!-- 視圖 B：完整結構化比較總表 -->
+    <div id="trendsTableView" class="hidden overflow-x-auto border border-lativ-border">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-lativ-subtle border-b border-lativ-border text-xs text-lativ-muted uppercase">
+            <th class="py-3.5 px-4 font-bold text-lativ-text w-16">編號</th>
+            <th class="py-3.5 px-4 font-bold text-lativ-text w-48">趨勢名稱</th>
+            <th class="py-3.5 px-4 font-bold text-lativ-text">核心商業轉變</th>
+            <th class="py-3.5 px-4 font-bold text-lativ-text w-36">評估指標</th>
+            <th class="py-3.5 px-4 font-bold text-lativ-text">企業與品牌落地建議</th>
+          </tr>
+        </thead>
+        <tbody id="trendsTableBody" class="divide-y divide-lativ-border text-xs sm:text-sm">
+          <!-- 由 JS 動態渲染完整 10 列資料 -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 四、互動式 Mermaid 流程圖與系統架構圖（可放大縮放、拖曳、全螢幕） -->
+  <section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-lativ-border">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
+      <div>
+        <span class="text-xs tracking-[0.2em] text-lativ-accent uppercase block mb-1">PART 04 / TRANSFORMATION BLUEPRINT</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-lativ-text">2027 贏家的「三步落地法則」與人機協作架構圖</h3>
+      </div>
+      <p class="text-xs text-lativ-muted mt-2 md:mt-0">支援滾輪縮放、滑鼠拖曳平移，或點擊「放大檢視」全螢幕閱讀</p>
+    </div>
+
+    <!-- 圖表分頁選擇器 -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-lativ-border pb-4 mb-4">
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchMermaidDiagram('roadmap')" id="mTab-roadmap" class="m-tab px-4 py-2 text-xs font-bold bg-lativ-text text-white transition">
+          1. 贏家三步落地法則流程圖
+        </button>
+        <button onclick="switchMermaidDiagram('agent')" id="mTab-agent" class="m-tab px-4 py-2 text-xs font-medium bg-lativ-subtle text-lativ-muted hover:text-lativ-text transition">
+          2. 門市 AI 代理與治理架構 (T1 & T10)
+        </button>
+        <button onclick="switchMermaidDiagram('ecosystem')" id="mTab-ecosystem" class="m-tab px-4 py-2 text-xs font-medium bg-lativ-subtle text-lativ-muted hover:text-lativ-text transition">
+          3. 十大趨勢四大模組關聯圖
+        </button>
+      </div>
+
+      <!-- 縮放控制工具列 -->
+      <div class="flex items-center space-x-1.5 bg-lativ-subtle border border-lativ-border px-2.5 py-1">
+        <button onclick="zoomMermaid(-0.2)" class="px-2 py-1 text-xs font-bold text-lativ-text hover:bg-white transition" title="縮小">－</button>
+        <span id="zoomLevelText" class="text-xs font-mono w-12 text-center text-lativ-muted">100%</span>
+        <button onclick="zoomMermaid(0.2)" class="px-2 py-1 text-xs font-bold text-lativ-text hover:bg-white transition" title="放大">＋</button>
+        <button onclick="resetMermaidZoom()" class="px-2 py-1 text-xs text-lativ-muted hover:text-lativ-text hover:bg-white transition border-l border-lativ-border ml-1 pl-2">重置</button>
+        <button onclick="openFullscreenMermaid()" class="px-2.5 py-1 text-xs font-medium bg-lativ-accent text-white hover:bg-lativ-accentDark transition ml-1">
+          放大全螢幕
+        </button>
+      </div>
+    </div>
+
+    <!-- Mermaid 互動視窗 -->
+    <div id="mermaidViewport" class="mermaid-viewport w-full h-[480px] sm:h-[540px]">
+      <div id="mermaidCanvas" class="mermaid-canvas">
+        <!-- Mermaid SVG 將渲染於此 -->
+      </div>
+      <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-1.5 border border-lativ-border text-[11px] text-lativ-muted pointer-events-none">
+        提示：按住滑鼠左鍵可拖曳移動圖表 ｜ 點擊右上角「放大全螢幕」可獲得最大閱讀視野
+      </div>
+    </div>
+
+    <!-- 三步落地法則文字精要卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      <div class="bg-lativ-card border border-lativ-border p-6">
+        <div class="text-xs font-bold tracking-widest text-lativ-accent mb-2">STEP 01</div>
+        <h4 class="text-base font-bold text-lativ-text mb-2">先盤點痛點，不為 AI 而 AI</h4>
+        <p class="text-xs sm:text-sm text-lativ-muted leading-relaxed">
+          優先鎖定高人力耗損（T7 一線人效）、高報廢風險（T3 預測反浪費）或高重複行政（T1 營運代理）的單一高價值場景，以輕量級 MVP 快速驗證投資報酬率。
+        </p>
+      </div>
+      <div class="bg-lativ-card border border-lativ-border p-6">
+        <div class="text-xs font-bold tracking-widest text-lativ-accent mb-2">STEP 02</div>
+        <h4 class="text-base font-bold text-lativ-text mb-2">先建知識庫，再做自動化</h4>
+        <p class="text-xs sm:text-sm text-lativ-muted leading-relaxed">
+          沒有結構化資料，GEO（T2）與 AI 代理（T1）都會產生幻覺或失準；務必先將產品規格、標準作業流程（SOP）與顧客常見問題整理為單一事實來源（SSOT）。
+        </p>
+      </div>
+      <div class="bg-lativ-card border border-lativ-border p-6">
+        <div class="text-xs font-bold tracking-widest text-lativ-accent mb-2">STEP 03</div>
+        <h4 class="text-base font-bold text-lativ-text mb-2">人機協作與治理並行</h4>
+        <p class="text-xs sm:text-sm text-lativ-muted leading-relaxed">
+          讓 AI 負責高速運算、初稿生成與異常監測，人類掌管商業策略、品牌溫度與關鍵權限審核（T10），並落實身分驗證（Authentication）與存取規則（Security Rules），避開 40% 專案失敗陷阱。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、互動式實戰自評：MVP 治理與準備度檢核清單 -->
+  <section id="checklist" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs tracking-[0.2em] text-lativ-accent uppercase block mb-2">PART 05 / INTERACTIVE SELF-ASSESSMENT</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-lativ-text mb-2">【實戰自評】2027 生活產業 AI 導入前五項治理與準備度檢核清單</h3>
+        <p class="text-xs sm:text-sm text-lativ-muted">勾選貴企業目前已具備的條件，即時評估專案成功機率與風險等級</p>
+      </div>
+
+      <!-- 動態進度與風險評估儀表 -->
+      <div class="bg-lativ-subtle border border-lativ-border p-6 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+          <div>
+            <span class="text-xs text-lativ-muted block">目前準備度完成率</span>
+            <span id="checklistScoreText" class="text-2xl font-bold text-lativ-navy">0 / 5 項 (0%)</span>
+          </div>
+          <div id="checklistBadge" class="px-3.5 py-1.5 text-xs font-bold bg-lativ-coral/15 text-lativ-coral border border-lativ-coral/30">
+            高風險警戒：落入 40% 專案失敗高危險群
+          </div>
+        </div>
+        <div class="w-full bg-lativ-border h-2 overflow-hidden">
+          <div id="checklistProgressBar" class="bg-lativ-accent h-2 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="checklistAdvice" class="text-xs text-lativ-muted mt-3 leading-relaxed">
+          請逐一檢視下方五項核心指標。在啟動任何自動化或 AI 代理前，建議至少完成前 3 項基礎工程。
+        </p>
+      </div>
+
+      <!-- 五項互動檢核表 -->
+      <div class="space-y-3" id="checklistItems">
+        <label class="flex items-start p-4 bg-white border border-lativ-border hover:border-lativ-accent cursor-pointer transition">
+          <input type="checkbox" class="mvp-check mt-1 h-4 w-4 accent-[#7D6B5D] cursor-pointer" onchange="updateChecklist()" />
+          <div class="ml-3.5">
+            <span class="text-sm font-bold text-lativ-text block">1. 目標定義</span>
+            <span class="text-xs sm:text-sm text-lativ-muted">已鎖定單一明確的營運痛點或營收指標（非盲目導入技術）。</span>
+          </div>
+        </label>
+
+        <label class="flex items-start p-4 bg-white border border-lativ-border hover:border-lativ-accent cursor-pointer transition">
+          <input type="checkbox" class="mvp-check mt-1 h-4 w-4 accent-[#7D6B5D] cursor-pointer" onchange="updateChecklist()" />
+          <div class="ml-3.5">
+            <span class="text-sm font-bold text-lativ-text block">2. 知識庫結構化</span>
+            <span class="text-xs sm:text-sm text-lativ-muted">核心商品資訊、服務流程與常見問答已整理為標準化數位資料（SSOT）。</span>
+          </div>
+        </label>
+
+        <label class="flex items-start p-4 bg-white border border-lativ-border hover:border-lativ-accent cursor-pointer transition">
+          <input type="checkbox" class="mvp-check mt-1 h-4 w-4 accent-[#7D6B5D] cursor-pointer" onchange="updateChecklist()" />
+          <div class="ml-3.5">
+            <span class="text-sm font-bold text-lativ-text block">3. 權限與資安控管</span>
+            <span class="text-xs sm:text-sm text-lativ-muted">已設定使用者身分驗證（Authentication）與資料存取權限規則（Security Rules），保護顧客與企業隱私。</span>
+          </div>
+        </label>
+
+        <label class="flex items-start p-4 bg-white border border-lativ-border hover:border-lativ-accent cursor-pointer transition">
+          <input type="checkbox" class="mvp-check mt-1 h-4 w-4 accent-[#7D6B5D] cursor-pointer" onchange="updateChecklist()" />
+          <div class="ml-3.5">
+            <span class="text-sm font-bold text-lativ-text block">4. 成本與用量監控</span>
+            <span class="text-xs sm:text-sm text-lativ-muted">已建立 API 用量追蹤與預算警示機制，避免自動化流程失控超支。</span>
+          </div>
+        </label>
+
+        <label class="flex items-start p-4 bg-white border border-lativ-border hover:border-lativ-accent cursor-pointer transition">
+          <input type="checkbox" class="mvp-check mt-1 h-4 w-4 accent-[#7D6B5D] cursor-pointer" onchange="updateChecklist()" />
+          <div class="ml-3.5">
+            <span class="text-sm font-bold text-lativ-text block">5. 人機邊界明確</span>
+            <span class="text-xs sm:text-sm text-lativ-muted">已定義哪些決策由 AI 建議執行、哪些關鍵節點必須保留真人把關。</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="mt-6 flex justify-end space-x-3 no-print">
+        <button onclick="resetChecklist()" class="px-4 py-2 text-xs border border-lativ-border text-lativ-muted hover:text-lativ-text transition">
+          清除重填
+        </button>
+        <button onclick="copyChecklistReport()" class="px-4 py-2 text-xs bg-lativ-text text-white hover:bg-lativ-accent transition">
+          複製自評結果摘要
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-lativ-border bg-lativ-subtle py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-lativ-muted">
+      <div>
+        <span class="font-bold text-lativ-text">2027 年生活產業商業 AI 應用的十大趨勢深度研究報告</span>
+        <span class="mx-2">|</span>
+        <span>Vibe Coding 商業 AI 應用實戰</span>
+      </div>
+      <div class="mt-2 sm:mt-0">
+        互動式數據洞察儀表板
+      </div>
+    </div>
+  </footer>
+
+  <!-- 趨勢詳情彈窗 (Lativ Lookbook Modal 風格) -->
+  <div id="trendModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeTrendModal(event)">
+    <div class="bg-white border border-lativ-border max-w-xl w-full p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeTrendModal()" class="absolute top-5 right-5 text-lativ-muted hover:text-lativ-text text-xl leading-none">&times;</button>
+      <div class="flex items-center space-x-2 mb-3">
+        <span id="modalCode" class="px-2.5 py-0.5 text-xs font-bold bg-lativ-navy text-white">T1</span>
+        <span id="modalCategory" class="text-xs text-lativ-accent tracking-wider">營運與人效</span>
+      </div>
+      <h4 id="modalTitle" class="text-xl font-bold text-lativ-text mb-4">門市與營運 AI 代理 (AI Agent)</h4>
+      
+      <div class="grid grid-cols-2 gap-4 bg-lativ-subtle p-4 border border-lativ-border mb-5">
+        <div>
+          <span class="text-xs text-lativ-muted block mb-1">商業影響力 (滿分 10)</span>
+          <div class="flex items-center space-x-2">
+            <span id="modalImpact" class="text-lg font-bold text-lativ-navy">9.0</span>
+            <div class="flex-1 bg-lativ-border h-1.5"><div id="modalImpactBar" class="bg-lativ-navy h-1.5" style="width:90%"></div></div>
+          </div>
+        </div>
+        <div>
+          <span class="text-xs text-lativ-muted block mb-1">落地成熟度 (滿分 10)</span>
+          <div class="flex items-center space-x-2">
+            <span id="modalMaturity" class="text-lg font-bold text-lativ-teal">7.5</span>
+            <div class="flex-1 bg-lativ-border h-1.5"><div id="modalMaturityBar" class="bg-lativ-teal h-1.5" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <h5 class="text-xs font-bold text-lativ-muted uppercase tracking-wider mb-1">核心商業轉變</h5>
+          <p id="modalShift" class="text-lativ-text leading-relaxed"></p>
+        </div>
+        <div class="bg-lativ-card p-4 border-l-2 border-lativ-accent">
+          <h5 class="text-xs font-bold text-lativ-accent uppercase tracking-wider mb-1">企業與品牌落地建議</h5>
+          <p id="modalAdvice" class="text-lativ-text leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-between items-center pt-4 border-t border-lativ-border">
+        <button onclick="navigateModal(-1)" class="text-xs text-lativ-muted hover:text-lativ-text">← 上一個趨勢</button>
+        <button onclick="navigateModal(1)" class="text-xs text-lativ-muted hover:text-lativ-text">下一個趨勢 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mermaid 全螢幕放大檢視燈箱 -->
+  <div id="mermaidFullscreenModal" class="fixed inset-0 z-50 hidden bg-white flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-lativ-border bg-lativ-subtle">
+      <div class="flex items-center space-x-3">
+        <span class="text-xs font-bold px-2 py-0.5 bg-lativ-accent text-white">全螢幕高清檢視</span>
+        <h4 id="fullscreenDiagramTitle" class="text-sm sm:text-base font-bold text-lativ-text">架構與流程圖</h4>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button onclick="zoomFullscreen(-0.25)" class="px-3 py-1 text-xs border border-lativ-border bg-white hover:bg-lativ-subtle font-bold">縮小 －</button>
+        <span id="fsZoomText" class="text-xs font-mono w-12 text-center">120%</span>
+        <button onclick="zoomFullscreen(0.25)" class="px-3 py-1 text-xs border border-lativ-border bg-white hover:bg-lativ-subtle font-bold">放大 ＋</button>
+        <button onclick="closeFullscreenMermaid()" class="ml-3 px-4 py-1 text-xs bg-lativ-text text-white hover:bg-lativ-accent">關閉全螢幕 ✕</button>
+      </div>
+    </div>
+    <div id="fsViewport" class="flex-1 overflow-auto bg-[#FAF9F7] flex items-center justify-center p-8 cursor-grab">
+      <div id="fsCanvas" class="transition-transform duration-150 origin-center"></div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-lativ-text text-white text-xs px-4 py-3 shadow-lg border border-lativ-accent">
+    已複製到剪貼簿
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 報告核心資料集 (完整保留報告數據與文字)
+    // ==========================================
+    const trendsData = [
+      {
+        id: 'T1',
+        shortName: 'T1 門市AI代理',
+        name: '門市與營運 AI 代理 (AI Agent)',
+        category: 'ops',
+        categoryLabel: '營運與人效',
+        maturity: 7.5,
+        impact: 9.0,
+        shift: '從「被動回答問題」進化為「自主拆解任務、呼叫工具、檢查結果」',
+        advice: '先從高重複性流程切入（如每日庫存預警、異常客訴分流），並設定人工審核節點'
+      },
+      {
+        id: 'T2',
+        shortName: 'T2 代理商務/GEO',
+        name: '代理式商務與 GEO 曝光',
+        category: 'growth',
+        categoryLabel: '行銷與前台體驗',
+        maturity: 7.0,
+        impact: 8.8,
+        shift: '消費者改用 AI 助理比價、訂位與選品；品牌需搶占 AI 推薦首選答案',
+        advice: '建立單一事實來源（SSOT）品牌知識庫，結構化商品規格、口碑與核心服務優勢'
+      },
+      {
+        id: 'T3',
+        shortName: 'T3 預測反浪費',
+        name: '預測式營運與精準反浪費',
+        category: 'ops',
+        categoryLabel: '營運與人效',
+        maturity: 8.5,
+        impact: 8.5,
+        shift: '整合銷售、天氣、節慶與人流，在營業前精準預測備料與排班',
+        advice: '串接 POS 與外部日曆/氣象數據，降低生鮮食材與季節性商品報廢率，穩固毛利'
+      },
+      {
+        id: 'T4',
+        shortName: 'T4 實體AI現場',
+        name: '實體 AI (Physical AI) 走進現場',
+        category: 'tech',
+        categoryLabel: '實體場域與介面',
+        maturity: 6.5,
+        impact: 8.5,
+        shift: '影像辨識與感測器進入門市、廚房與賣場，進行巡店稽核與出餐比對',
+        advice: '導入出餐品管比對、動線熱點分析與場域安全監測，大幅減輕店長巡檢負擔'
+      },
+      {
+        id: 'T5',
+        shortName: 'T5 邊緣AI運算',
+        name: '邊緣 AI (Edge AI) 即時運算',
+        category: 'tech',
+        categoryLabel: '實體場域與介面',
+        maturity: 7.5,
+        impact: 8.0,
+        shift: '運算下放至店內終端設備，兼顧毫秒級反應、斷網韌性與顧客隱私',
+        advice: '應用於自助結帳防漏刷、收貨驗收與現場即時辨識，避免敏感影像外流至雲端'
+      },
+      {
+        id: 'T6',
+        shortName: 'T6 自助化2.0',
+        name: '自助化 2.0：主動式 AI 前台',
+        category: 'growth',
+        categoryLabel: '行銷與前台體驗',
+        maturity: 8.0,
+        impact: 8.2,
+        shift: '點餐機、掃碼點餐與預約系統升級為能懂情境、主動推薦的智慧導購',
+        advice: '依時段、天氣與歷史偏好動態調整加購推薦，有效提升客單價與點單流暢度'
+      },
+      {
+        id: 'T7',
+        shortName: 'T7 一線人效革命',
+        name: '一線人效革命與 AI 隨身教練',
+        category: 'ops',
+        categoryLabel: '營運與人效',
+        maturity: 8.5,
+        impact: 9.2,
+        shift: '因應基本工資調升（月薪 30,900 元）與缺工，AI 縮短新人訓練週期',
+        advice: '將 SOP 與商品知識封裝成隨身 AI 問答助手，讓新人第一天就能精準應對客需'
+      },
+      {
+        id: 'T8',
+        shortName: 'T8 兩極化行銷',
+        name: '兩極化雙軌價值行銷',
+        category: 'growth',
+        categoryLabel: '行銷與前台體驗',
+        maturity: 8.0,
+        impact: 8.5,
+        shift: 'K 型消費下，一端用 AI 壓低營運成本做高 CP 值，一端做高體驗與情緒療癒',
+        advice: '區隔日常剛需與高質感禮贈/療癒體驗，善用 AI 生成多模態故事與個人化溝通'
+      },
+      {
+        id: 'T9',
+        shortName: 'T9 語音多模態',
+        name: '語音與多模態自然人機介面',
+        category: 'tech',
+        categoryLabel: '實體場域與介面',
+        maturity: 7.5,
+        impact: 7.8,
+        shift: '擺脫繁瑣打字與點選，用講話、拍照即可完成報修、盤點與客戶紀錄',
+        advice: '為外勤、廚房與銀髮/多元客群設計語音與拍照互動流程，全面降低數位門檻'
+      },
+      {
+        id: 'T10',
+        shortName: 'T10 AI治理與主導權',
+        name: 'AI 治理與「人的主導權」護城河',
+        category: 'gov',
+        categoryLabel: '治理與主導權',
+        maturity: 7.0,
+        impact: 9.0,
+        shift: '資料安全、權限分級（Security Rules）與成本監控成為品牌信任核心',
+        advice: '落實最小權限原則、設定 API 預算警示，並明確界定保留真人溫度的服務邊界'
+      }
+    ];
+
+    const macroInsights = [
+      {
+        tag: 'INVESTMENT INTENT / 82%',
+        title: '高達 82% 管理者計畫加碼投資 AI',
+        desc: '在 2027 年基本工資調升至月薪 30,900 元、時薪 205 元，以及住宿餐飲業職缺率維持 4.2% 高檔的雙重壓力下，生活產業普遍認同必須透過 AI 提升單人產出。',
+        action: '切忌因焦慮而盲目採購多套系統，應從單一高痛點 MVP 切入驗證 ROI。'
+      },
+      {
+        tag: 'PROCESS READINESS / 34%',
+        title: '僅 34% 企業認為自身營運流程已就緒',
+        desc: '多數門市的 POS 數據、庫存紀錄與標準作業流程（SOP）仍分散在紙本、Line 群組或不同系統中，資料未結構化導致 AI 無法有效讀取與執行。',
+        action: '啟動「先建知識庫，再做自動化」，建立單一事實來源（SSOT）為首要任務。'
+      },
+      {
+        tag: 'GOVERNANCE READINESS / 28%',
+        title: '風險與資安治理就緒度僅有 28%',
+        desc: '當 AI 從聊天機器人進化為能直接操作庫存、發送優惠券或處理客訴的「代理（Agent）」，若缺乏權限分級與用量上限，將面臨資料外洩與成本失控風險。',
+        action: '導入前必須設定身分驗證（Authentication）、最小權限原則與 API 預算警示。'
+      },
+      {
+        tag: 'GARTNER WARNING / >40%',
+        title: '超過 40% 代理式 AI 專案恐在 2027 年底前遭取消',
+        desc: 'Gartner 預警，許多企業跳過商業價值定義與治理設計，直接追求全自動代理，最終因準確率不足、維運成本過高或無法衡量 ROI 而被迫喊停。',
+        action: '保留「關鍵節點人工審核（Human-in-the-loop）」，確保人機協作穩健落地。'
+      }
+    ];
+
+    // ==========================================
+    // 2. 初始化 Chart.js 圖表
+    // ==========================================
+    let readinessChartInstance = null;
+    let trendsChartInstance = null;
+    let currentTrendChartType = 'bar';
+
+    function initReadinessChart() {
+      const ctx = document.getElementById('readinessChart').getContext('2d');
+      readinessChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['計畫加碼 AI 比例', '營運流程已就緒', '風險治理已就緒', '恐遭取消的代理專案'],
+          datasets: [{
+            label: '百分比 (%)',
+            data: [82, 34, 28, 40],
+            backgroundColor: ['#1E3552', '#3B7A8C', '#5F95A6', '#C2634B'],
+            borderRadius: 2,
+            barPercentage: 0.48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              selectMacroInsight(elements[0].index);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#222222',
+              padding: 12,
+              callbacks: {
+                label: (ctx) => ctx.dataIndex === 3 ? `預估比例：> ${ctx.raw}%` : `比例：${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#EAE7E1', borderDash: [4, 4] },
+              ticks: { color: '#666666', font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#222222', font: { size: 12, weight: '500' } }
+            }
+          }
+        }
+      });
+    }
+
+    function selectMacroInsight(idx) {
+      const item = macroInsights[idx];
+      document.getElementById('macroTag').textContent = item.tag;
+      document.getElementById('macroTitle').textContent = item.title;
+      document.getElementById('macroDesc').textContent = item.desc;
+      document.getElementById('macroAction').textContent = item.action;
+
+      document.querySelectorAll('.macro-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('border-lativ-accent', 'bg-lativ-subtle');
+        } else {
+          btn.classList.remove('border-lativ-accent', 'bg-lativ-subtle');
+        }
+      });
+    }
+
+    function renderTrendsChart(type) {
+      const ctx = document.getElementById('trendsMainChart').getContext('2d');
+      if (trendsChartInstance) {
+        trendsChartInstance.destroy();
+      }
+
+      if (type === 'bar') {
+        document.getElementById('chartHelperText').textContent = '評估分數滿分 10 分。點擊任一長條可開啟該趨勢的完整策略解析。';
+        trendsChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: trendsData.map(t => t.shortName),
+            datasets: [
+              {
+                label: '商業影響力 (1-10)',
+                data: trendsData.map(t => t.impact),
+                backgroundColor: '#1E3552',
+                barPercentage: 0.75,
+                categoryPercentage: 0.72
+              },
+              {
+                label: '落地成熟度 (1-10)',
+                data: trendsData.map(t => t.maturity),
+                backgroundColor: '#3B7A8C',
+                barPercentage: 0.75,
+                categoryPercentage: 0.72
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (e, elements) => {
+              if (elements.length > 0) {
+                openTrendModal(elements[0].index);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#222222',
+                padding: 12
+              }
+            },
+            scales: {
+              x: {
+                min: 0,
+                max: 10,
+                grid: { color: '#EAE7E1', borderDash: [4, 4] },
+                ticks: { stepSize: 2, color: '#666666' },
+                title: { display: true, text: '評估分數（滿分 10 分）', color: '#666666', font: { size: 12 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: '#222222', font: { size: 12, weight: '500' } }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('chartHelperText').textContent = 'X 軸為落地成熟度、Y 軸為商業影響力。右上象限（如 T7、T3、T1）為 2027 最優先導入熱區。';
+        trendsChartInstance = new Chart(ctx, {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: '十大趨勢落點',
+              data: trendsData.map((t, idx) => ({
+                x: t.maturity,
+                y: t.impact,
+                label: t.shortName,
+                fullName: t.name,
+                idx: idx
+              })),
+              backgroundColor: trendsData.map(t => t.impact >= 8.8 ? '#C2634B' : (t.maturity >= 8.0 ? '#3B7A8C' : '#1E3552')),
+              pointRadius: 9,
+              pointHoverRadius: 12
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (e, elements) => {
+              if (elements.length > 0) {
+                const idx = elements[0].index;
+                openTrendModal(idx);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#222222',
+                padding: 12,
+                callbacks: {
+                  label: (ctx) => {
+                    const raw = ctx.raw;
+                    return [
+                      `${raw.fullName}`,
+                      `商業影響力：${raw.y} 分 ｜ 落地成熟度：${raw.x} 分`,
+                      `（點擊查看詳細建議）`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 6.0,
+                max: 9.2,
+                grid: { color: '#EAE7E1' },
+                title: { display: true, text: '落地成熟度 (6.0 - 9.2) → 越高越易快速落地', color: '#222222', font: { size: 12, weight: 'bold' } }
+              },
+              y: {
+                min: 7.4,
+                max: 9.6,
+                grid: { color: '#EAE7E1' },
+                title: { display: true, text: '商業影響力 (7.4 - 9.6) → 越高 ROI 潛力越大', color: '#222222', font: { size: 12, weight: 'bold' } }
+              }
+            }
+          },
+          plugins: [{
+            id: 'scatterLabels',
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              ctx.save();
+              ctx.font = '500 11px "Noto Sans TC", sans-serif';
+              ctx.fillStyle = '#222222';
+              chart.getDatasetMeta(0).data.forEach((point, i) => {
+                const label = trendsData[i].shortName;
+                ctx.fillText(label, point.x + 11, point.y + 4);
+              });
+              ctx.restore();
+            }
+          }]
+        });
+      }
+    }
+
+    function switchTrendChart(type) {
+      currentTrendChartType = type;
+      const btnBar = document.getElementById('btnBarChart');
+      const btnScatter = document.getElementById('btnScatterChart');
+      if (type === 'bar') {
+        btnBar.className = 'px-4 py-1.5 text-xs font-medium bg-white text-lativ-text shadow-sm transition';
+        btnScatter.className = 'px-4 py-1.5 text-xs font-medium text-lativ-muted hover:text-lativ-text transition';
+      } else {
+        btnScatter.className = 'px-4 py-1.5 text-xs font-medium bg-white text-lativ-text shadow-sm transition';
+        btnBar.className = 'px-4 py-1.5 text-xs font-medium text-lativ-muted hover:text-lativ-text transition';
+      }
+      renderTrendsChart(type);
+    }
+
+    // ==========================================
+    // 3. 渲染十大趨勢圖鑑卡片與完整總表
+    // ==========================================
+    let currentFilter = 'all';
+    let currentModalIdx = 0;
+
+    function renderTrendsCatalog() {
+      const gridContainer = document.getElementById('trendsGridView');
+      const tableBody = document.getElementById('trendsTableBody');
+      
+      const filtered = currentFilter === 'all' 
+        ? trendsData 
+        : trendsData.filter(t => t.category === currentFilter);
+
+      // 渲染卡片圖鑑
+      gridContainer.innerHTML = filtered.map((t) => {
+        const realIdx = trendsData.findIndex(item => item.id === t.id);
+        return `
+          <article onclick="openTrendModal(${realIdx})" class="lativ-card p-6 cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold tracking-wider px-2.5 py-0.5 bg-lativ-navy text-white">${t.id}</span>
+                <span class="text-[11px] text-lativ-accent border border-lativ-border px-2 py-0.5 bg-lativ-subtle">${t.categoryLabel}</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-bold text-lativ-text mb-3 leading-snug">${t.name}</h4>
+              
+              <!-- 雙指標進度條 -->
+              <div class="grid grid-cols-2 gap-3 mb-4 bg-lativ-subtle p-3 border border-lativ-border/60">
+                <div>
+                  <div class="flex justify-between text-[11px] text-lativ-muted mb-1">
+                    <span>商業影響力</span>
+                    <span class="font-bold text-lativ-navy">${t.impact.toFixed(1)}</span>
+                  </div>
+                  <div class="w-full bg-lativ-border h-1.5">
+                    <div class="bg-lativ-navy h-1.5" style="width: ${t.impact * 10}%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] text-lativ-muted mb-1">
+                    <span>落地成熟度</span>
+                    <span class="font-bold text-lativ-teal">${t.maturity.toFixed(1)}</span>
+                  </div>
+                  <div class="w-full bg-lativ-border h-1.5">
+                    <div class="bg-lativ-teal h-1.5" style="width: ${t.maturity * 10}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="text-[11px] font-bold text-lativ-muted uppercase tracking-wider mb-1">核心商業轉變</div>
+                <p class="text-xs sm:text-sm text-lativ-text leading-relaxed">${t.shift}</p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-lativ-border">
+              <div class="text-[11px] font-bold text-lativ-accent uppercase tracking-wider mb-1">企業與品牌落地建議</div>
+              <p class="text-xs text-lativ-muted leading-relaxed">${t.advice}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 渲染完整總表
+      tableBody.innerHTML = filtered.map((t) => {
+        const realIdx = trendsData.findIndex(item => item.id === t.id);
+        return `
+          <tr onclick="openTrendModal(${realIdx})" class="hover:bg-lativ-subtle/70 cursor-pointer transition">
+            <td class="py-4 px-4 font-bold text-lativ-navy align-top">${t.id}</td>
+            <td class="py-4 px-4 font-bold text-lativ-text align-top">
+              ${t.name}
+              <span class="block text-[11px] font-normal text-lativ-accent mt-1">${t.categoryLabel}</span>
+            </td>
+            <td class="py-4 px-4 text-lativ-text align-top leading-relaxed">${t.shift}</td>
+            <td class="py-4 px-4 align-top whitespace-nowrap">
+              <span class="block text-xs text-lativ-teal font-medium">成熟度 ${t.maturity.toFixed(1)}</span>
+              <span class="block text-xs text-lativ-navy font-bold mt-0.5">影響力 ${t.impact.toFixed(1)}</span>
+            </td>
+            <td class="py-4 px-4 text-lativ-muted align-top leading-relaxed">${t.advice}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterTrends(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-pill px-3.5 py-1.5 text-xs border border-lativ-accent bg-lativ-accent text-white transition';
+        } else {
+          btn.className = 'filter-pill px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:border-lativ-accent transition';
+        }
+      });
+      renderTrendsCatalog();
+    }
+
+    function switchCatalogView(view) {
+      const grid = document.getElementById('trendsGridView');
+      const table = document.getElementById('trendsTableView');
+      const gridBtn = document.getElementById('viewGridBtn');
+      const tableBtn = document.getElementById('viewTableBtn');
+
+      if (view === 'grid') {
+        grid.classList.remove('hidden');
+        table.classList.add('hidden');
+        gridBtn.className = 'px-3.5 py-1.5 text-xs border border-lativ-text bg-lativ-text text-white transition';
+        tableBtn.className = 'px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:text-lativ-text transition';
+      } else {
+        grid.classList.add('hidden');
+        table.classList.remove('hidden');
+        tableBtn.className = 'px-3.5 py-1.5 text-xs border border-lativ-text bg-lativ-text text-white transition';
+        gridBtn.className = 'px-3.5 py-1.5 text-xs border border-lativ-border bg-white text-lativ-muted hover:text-lativ-text transition';
+      }
+    }
+
+    function openTrendModal(idx) {
+      currentModalIdx = idx;
+      const t = trendsData[idx];
+      document.getElementById('modalCode').textContent = t.id;
+      document.getElementById('modalCategory').textContent = t.categoryLabel;
+      document.getElementById('modalTitle').textContent = t.name;
+      document.getElementById('modalImpact').textContent = t.impact.toFixed(1);
+      document.getElementById('modalImpactBar').style.width = `${t.impact * 10}%`;
+      document.getElementById('modalMaturity').textContent = t.maturity.toFixed(1);
+      document.getElementById('modalMaturityBar').style.width = `${t.maturity * 10}%`;
+      document.getElementById('modalShift').textContent = t.shift;
+      document.getElementById('modalAdvice').textContent = t.advice;
+      document.getElementById('trendModal').classList.remove('hidden');
+    }
+
+    function closeTrendModal() {
+      document.getElementById('trendModal').classList.add('hidden');
+    }
+
+    function navigateModal(delta) {
+      const nextIdx = (currentModalIdx + delta + trendsData.length) % trendsData.length;
+      openTrendModal(nextIdx);
+    }
+
+    // ==========================================
+    // 4. Mermaid 流程圖與可縮放/平移互動控制器
+    // ==========================================
+    const mermaidDiagrams = {
+      roadmap: {
+        title: '1. 2027 贏家「三步落地法則」與風險避坑流程圖',
+        code: `flowchart LR
+          A["Step 1: 先盤點痛點<br/>鎖定高耗損/高報廢單一場景"] --> B{"是否具備明確<br/>ROI 驗證指標?"}
+          B -- 否 --> A2["停止盲目採購<br/>重新聚焦核心營運瓶頸"]
+          A2 --> A
+          B -- 是 --> C["Step 2: 先建知識庫<br/>整理 SOP / 商品規格 / FAQ"]
+          C --> D["建立單一事實來源<br/>(SSOT 結構化資料庫)"]
+          D --> E["Step 3: 人機協作與治理<br/>AI 執行初稿與異常監測"]
+          E --> F{"關鍵決策與<br/>資安權限把關"}
+          F --> G["設定 Security Rules<br/>與 API 預算警示"]
+          F --> H["保留真人服務溫度<br/>與最終核准主導權"]
+          G & H --> I["成功跨過 40% 失敗門檻<br/>實現永續商業價值"]
+
+          style A fill:#1E3552,color:#fff,stroke:#1E3552
+          style C fill:#3B7A8C,color:#fff,stroke:#3B7A8C
+          style D fill:#FAF9F7,color:#222,stroke:#7D6B5D,stroke-width:2px
+          style E fill:#7D6B5D,color:#fff,stroke:#7D6B5D
+          style I fill:#2E6B5E,color:#fff,stroke:#2E6B5E
+          style A2 fill:#C2634B,color:#fff,stroke:#C2634B`
+      },
+      agent: {
+        title: '2. 門市與營運 AI 代理 (T1) 與治理護城河 (T10) 執行架構',
+        code: `flowchart TD
+          subgraph DataLayer ["單一事實來源 (SSOT 知識與數據層)"]
+            D1["POS 銷售與庫存數據"]
+            D2["氣象 / 節慶 / 人流日曆"]
+            D3["標準作業流程 (SOP) 與商品規格"]
+          end
+
+          subgraph AgentCore ["AI 代理自主執行核心 (T1 & T3 & T7)"]
+            AG1["任務拆解與排程引擎"]
+            AG2["異常偵測 (庫存預警 / 客訴分流)"]
+            AG3["一線隨身教練問答與備料建議"]
+          end
+
+          subgraph GovGuard ["AI 治理與人的主導權護城河 (T10)"]
+            G1["身分驗證 (Authentication)"]
+            G2["最小權限存取 (Security Rules)"]
+            G3["API 用量追蹤與預算警示"]
+            H1["真人店長 / 客服主管最終審核"]
+          end
+
+          DataLayer --> AgentCore
+          AgentCore --> G1 & G2 & G3
+          G1 & G2 & G3 --> H1
+          H1 -- 核准執行 --> OUT["門市精準營運 / 顧客高溫度體驗"]
+
+          style DataLayer fill:#F7F6F4,stroke:#7D6B5D,color:#222
+          style AgentCore fill:#EBF3F5,stroke:#3B7A8C,color:#222
+          style GovGuard fill:#FDF3F0,stroke:#C2634B,color:#222
+          style OUT fill:#1E3552,color:#fff,stroke:#1E3552`
+      },
+      ecosystem: {
+        title: '3. 2027 生活產業商業 AI 十大趨勢四大模組關聯圖',
+        code: `mindmap
+          root((2027 生活產業<br/>商業 AI 十大趨勢))
+            營運與人效革新
+              T1 門市與營運 AI 代理
+              T3 預測式營運與反浪費
+              T7 一線人效與 AI 隨身教練
+            前台體驗與成長行銷
+              T2 代理式商務與 GEO 曝光
+              T6 自助化 2.0 主動式前台
+              T8 兩極化雙軌價值行銷
+            實體場域與自然介面
+              T4 實體 AI 走進現場稽核
+              T5 邊緣 AI 毫秒即時運算
+              T9 語音與多模態人機介面
+            信任與治理護城河
+              T10 AI 治理與人的主導權`
+      }
+    };
+
+    let currentDiagramKey = 'roadmap';
+    let mermaidScale = 1.0;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let fsScale = 1.2;
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: '"Noto Sans TC", "Inter", sans-serif',
+        fontSize: '15px',
+        primaryColor: '#FAF9F7',
+        primaryTextColor: '#222222',
+        primaryBorderColor: '#7D6B5D',
+        lineColor: '#7D6B5D'
+      }
+    });
+
+    async function renderMermaidDiagram(key) {
+      currentDiagramKey = key;
+      const canvas = document.getElementById('mermaidCanvas');
+      const diagram = mermaidDiagrams[key];
+      const id = 'mermaid-svg-' + Date.now();
+      const { svg } = await mermaid.render(id, diagram.code);
+      canvas.innerHTML = svg;
+      
+      // 確保 SVG 具備清晰大尺寸
+      const svgEl = canvas.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.maxWidth = 'none';
+        svgEl.style.minWidth = '760px';
+        svgEl.style.height = 'auto';
+      }
+      resetMermaidZoom();
+    }
+
+    function switchMermaidDiagram(key) {
+      document.querySelectorAll('.m-tab').forEach(btn => {
+        btn.className = 'm-tab px-4 py-2 text-xs font-medium bg-lativ-subtle text-lativ-muted hover:text-lativ-text transition';
+      });
+      document.getElementById('mTab-' + key).className = 'm-tab px-4 py-2 text-xs font-bold bg-lativ-text text-white transition';
+      renderMermaidDiagram(key);
+    }
+
+    function applyMermaidTransform() {
+      const canvas = document.getElementById('mermaidCanvas');
+      canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${mermaidScale})`;
+      document.getElementById('zoomLevelText').textContent = Math.round(mermaidScale * 100) + '%';
+    }
+
+    function zoomMermaid(delta) {
+      mermaidScale = Math.min(2.6, Math.max(0.5, mermaidScale + delta));
+      applyMermaidTransform();
+    }
+
+    function resetMermaidZoom() {
+      mermaidScale = 1.0;
+      panX = 0;
+      panY = 0;
+      applyMermaidTransform();
+    }
+
+    function initMermaidPanZoom() {
+      const viewport = document.getElementById('mermaidViewport');
+      viewport.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        applyMermaidTransform();
+      });
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.12 : -0.12;
+        zoomMermaid(delta);
+      }, { passive: false });
+    }
+
+    // 全螢幕燈箱檢視
+    function openFullscreenMermaid() {
+      const modal = document.getElementById('mermaidFullscreenModal');
+      const fsCanvas = document.getElementById('fsCanvas');
+      const sourceSvg = document.getElementById('mermaidCanvas').innerHTML;
+      document.getElementById('fullscreenDiagramTitle').textContent = mermaidDiagrams[currentDiagramKey].title;
+      fsCanvas.innerHTML = sourceSvg;
+      const svgEl = fsCanvas.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.minWidth = '1050px';
+      }
+      fsScale = 1.2;
+      fsCanvas.style.transform = `scale(${fsScale})`;
+      document.getElementById('fsZoomText').textContent = '120%';
+      modal.classList.remove('hidden');
+    }
+
+    function zoomFullscreen(delta) {
+      fsScale = Math.min(3.0, Math.max(0.6, fsScale + delta));
+      document.getElementById('fsCanvas').style.transform = `scale(${fsScale})`;
+      document.getElementById('fsZoomText').textContent = Math.round(fsScale * 100) + '%';
+    }
+
+    function closeFullscreenMermaid() {
+      document.getElementById('mermaidFullscreenModal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 5. 實戰 MVP 檢核清單互動邏輯
+    // ==========================================
+    function updateChecklist() {
+      const checks = document.querySelectorAll('.mvp-check');
+      const checkedCount = Array.from(checks).filter(c => c.checked).length;
+      const pct = Math.round((checkedCount / checks.length) * 100);
+
+      document.getElementById('checklistScoreText').textContent = `${checkedCount} / 5 項 (${pct}%)`;
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+      const badge = document.getElementById('checklistBadge');
+      const advice = document.getElementById('checklistAdvice');
+
+      if (checkedCount <= 2) {
+        badge.className = 'px-3.5 py-1.5 text-xs font-bold bg-lativ-coral/15 text-lativ-coral border border-lativ-coral/30';
+        badge.textContent = '高風險警戒：落入 40% 專案失敗高危險群';
+        advice.textContent = '建議暫緩大規模自動化導入！請先聚焦單一痛點並建立結構化知識庫（SSOT），避免專案因資料不足或目標發散而失敗。';
+      } else if (checkedCount <= 4) {
+        badge.className = 'px-3.5 py-1.5 text-xs font-bold bg-lativ-accent/15 text-lativ-accentDark border border-lativ-accent/40';
+        badge.textContent = '穩健推進中：建議補齊資安與預算護城河';
+        advice.textContent = '已具備良好的 MVP 啟動基礎！請確保權限規則（Security Rules）、API 預算警示與人工審核節點皆已上線，即可安心測試。';
+      } else {
+        badge.className = 'px-3.5 py-1.5 text-xs font-bold bg-lativ-teal/15 text-lativ-teal border border-lativ-teal/40';
+        badge.textContent = '最佳實踐就緒：具備 2027 贏家體質';
+        advice.textContent = '恭喜！貴企業已完整具備商業目標、SSOT 知識庫與人機治理護城河，可積極擴大 AI 代理與多模態應用規模。';
+      }
+    }
+
+    function resetChecklist() {
+      document.querySelectorAll('.mvp-check').forEach(c => c.checked = false);
+      updateChecklist();
+    }
+
+    function copyChecklistReport() {
+      const checks = document.querySelectorAll('.mvp-check');
+      const labels = ['目標定義', '知識庫結構化', '權限與資安控管', '成本與用量監控', '人機邊界明確'];
+      const lines = ['【2027 生活產業 AI 導入準備度自評結果】'];
+      let count = 0;
+      checks.forEach((c, i) => {
+        if (c.checked) count++;
+        lines.push(`${c.checked ? '☑' : '☐'} ${labels[i]}`);
+      });
+      lines.push(`總分：${count} / 5 項（${count * 20}%）`);
+      navigator.clipboard.writeText(lines.join('
+')).then(() => {
+        showToast('已複製自評結果摘要至剪貼簿！');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // ==========================================
+    // 6. 一鍵下載獨立網頁檔 (index.html)
+    // ==========================================
+    function downloadStandaloneHTML() {
+      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已開始下載 index.html，可直接上傳至 GitHub！');
+    }
+
+    // ==========================================
+    // 頁面載入初始化
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initReadinessChart();
+      renderTrendsChart('bar');
+      renderTrendsCatalog();
+      renderMermaidDiagram('roadmap');
+      initMermaidPanZoom();
+    });
+  </script>
+</body>
+</html>
